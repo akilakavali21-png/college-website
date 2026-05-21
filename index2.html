@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>National Institute of Technology - NIT Hyderabad</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/semantic-ui/2.5.0/semantic.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#f8f9fa;color:#212529;line-height:1.6}
+h1,h2,h3,h4,h5,h6{font-family:'Playfair Display',serif;font-weight:600}
+::-webkit-scrollbar{width:8px}::-webkit-scrollbar-track{background:#f1f1f1}::-webkit-scrollbar-thumb{background:#1e3a5f;border-radius:4px}
+.navbar{background:#1e3a5f;box-shadow:0 2px 10px rgba(0,0,0,.1);position:sticky;top:0;z-index:1000}
+.nav-link{color:#fff;transition:all .3s;position:relative;padding:.5rem 1rem;text-decoration:none;cursor:pointer}
+.nav-link:hover{color:#f0a500}
+.nav-link::after{content:'';position:absolute;width:0;height:2px;bottom:0;left:50%;background:#f0a500;transition:all .3s;transform:translateX(-50%)}
+.nav-link:hover::after{width:80%}
+.hero-section{background:linear-gradient(rgba(30,58,95,.92),rgba(30,58,95,.82)),url('https://images.unsplash.com/photo-1562774053-701939374585?w=1920&q=80') center/cover no-repeat;min-height:600px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff}
+.custom-card{background:#fff;border-radius:12px;box-shadow:0 5px 15px rgba(0,0,0,.1);transition:all .3s;overflow:hidden}
+.custom-card:hover{transform:translateY(-5px);box-shadow:0 10px 30px rgba(0,0,0,.15)}
+.btn-primary{background:#1e3a5f;color:#fff;border:none;padding:12px 24px;border-radius:6px;cursor:pointer;transition:all .3s;font-weight:500;text-decoration:none;display:inline-block}
+.btn-primary:hover{background:#0f2744;transform:translateY(-2px);box-shadow:0 5px 15px rgba(30,58,95,.3);color:#fff}
+.btn-secondary{background:#f0a500;color:#fff;border:none;padding:12px 24px;border-radius:6px;cursor:pointer;transition:all .3s;font-weight:500;text-decoration:none;display:inline-block}
+.btn-secondary:hover{background:#d89200;transform:translateY(-2px);color:#fff}
+.btn-green{background:#0f6e56;color:#fff;border:none;padding:10px 20px;border-radius:6px;cursor:pointer;font-weight:500;transition:.3s}
+.btn-green:hover{background:#0b4e3c;color:#fff}
+.section-title{position:relative;display:inline-block;margin-bottom:30px}
+.section-title::after{content:'';position:absolute;width:50px;height:3px;background:#f0a500;bottom:-8px;left:0}
+.footer{background:#1e3a5f;color:#fff;padding:60px 0 30px}
+.footer a{color:rgba(255,255,255,.8);text-decoration:none;transition:all .3s}
+.footer a:hover{color:#f0a500}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:30px;margin-top:40px}
+.page-section{display:none}.page-section.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{animation:fadeIn .6s ease forwards}
+.tab-btn{padding:10px 20px;background:transparent;border:none;cursor:pointer;font-weight:500;color:#212529;border-bottom:2px solid transparent;transition:all .3s}
+.tab-btn.active{color:#1e3a5f;border-bottom-color:#1e3a5f}
+.custom-table{width:100%;border-collapse:collapse;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 5px 15px rgba(0,0,0,.1)}
+.custom-table th,.custom-table td{padding:12px 15px;text-align:left}
+.custom-table th{background:#1e3a5f;color:#fff;font-weight:500}
+.custom-table tr{border-bottom:1px solid #eee}.custom-table tr:last-child{border-bottom:none}
+.custom-table tr:hover{background:rgba(0,180,216,.05)}
+.stat-card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 5px 15px rgba(0,0,0,.1);position:relative;overflow:hidden;transition:all .3s}
+.stat-card:hover{transform:translateY(-5px);box-shadow:0 10px 30px rgba(0,0,0,.15)}
+.stat-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%}
+.stat-card.blue::before{background:#00b4d8}.stat-card.green::before{background:#28a745}.stat-card.yellow::before{background:#ffc107}.stat-card.red::before{background:#dc3545}
+.dashboard-sidebar{background:#1e3a5f;color:#fff;height:100vh;width:250px;position:fixed;left:0;top:0;z-index:1001;transition:all .3s;overflow-y:auto}
+.sidebar-link{display:flex;align-items:center;padding:12px 20px;color:rgba(255,255,255,.8);text-decoration:none;transition:all .3s;border-left:3px solid transparent;cursor:pointer}
+.sidebar-link:hover,.sidebar-link.active{background:rgba(255,255,255,.1);color:#fff;border-left-color:#f0a500}
+.sidebar-link i{margin-right:15px;font-size:18px;width:20px;text-align:center}
+.dashboard-content{margin-left:250px;padding:20px;transition:all .3s}
+.dashboard-header{background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.1);padding:15px 20px;display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;border-radius:8px}
+.login-container{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1e3a5f,#00b4d8);padding:20px}
+.login-card{background:#fff;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.3);max-width:450px;width:100%;overflow:hidden}
+.login-header{background:linear-gradient(135deg,#1e3a5f,#00b4d8);padding:30px;text-align:center;color:#fff}
+.login-body{padding:30px}
+.profile-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.1)}
+.profile-header{background:linear-gradient(135deg,#1e3a5f,#00b4d8);height:150px;position:relative}
+.profile-avatar{width:120px;height:120px;border-radius:50%;border:4px solid #fff;position:absolute;bottom:-60px;left:50%;transform:translateX(-50%);background:#fff;overflow:hidden}
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:500}
+.badge-success{background:rgba(40,167,69,.1);color:#28a745}.badge-danger{background:rgba(220,53,69,.1);color:#dc3545}.badge-warning{background:rgba(255,193,7,.1);color:#856404}.badge-info{background:rgba(0,180,216,.1);color:#00b4d8}
+.calendar-day{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:50%;cursor:pointer;transition:all .3s;font-size:14px}
+.calendar-day.present{background:#28a745;color:#fff}.calendar-day.absent{background:#dc3545;color:#fff}
+.calendar-day:hover{transform:scale(1.1)}
+.gallery-img{width:100%;height:200px;object-fit:cover;transition:transform .5s}
+.gallery-item:hover .gallery-img{transform:scale(1.1)}
+
+/* ── ATTENDANCE SCAN MODAL ── */
+.scan-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9999;align-items:center;justify-content:center;padding:20px}
+.scan-modal.open{display:flex}
+.scan-box{background:#fff;border-radius:20px;padding:36px 28px;text-align:center;max-width:420px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.scan-ring{width:140px;height:140px;border-radius:50%;border:4px solid #1e3a5f;margin:20px auto;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:#f0f4f8}
+.scan-ring::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,transparent,#00b4d8,transparent);animation:scanLine 1.5s linear infinite}
+@keyframes scanLine{0%{top:0}100%{top:100%}}
+.scan-ring.success{border-color:#28a745;animation:pulse .5s}
+.scan-ring.fail{border-color:#dc3545}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.08)}100%{transform:scale(1)}}
+
+/* ── SELF-MARK ATT UI ── */
+.mark-methods{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+.mark-btn{padding:10px 20px;border:2px solid #1e3a5f;border-radius:8px;background:#fff;color:#1e3a5f;font-weight:600;cursor:pointer;transition:.3s;font-size:14px}
+.mark-btn:hover,.mark-btn.selected{background:#1e3a5f;color:#fff}
+
+@media(max-width:992px){
+  .dashboard-sidebar{left:-250px}.dashboard-sidebar.mobile-open{left:0;box-shadow:4px 0 20px rgba(0,0,0,.3)}
+  .dashboard-content{margin-left:0}
+  .hero-section{min-height:500px}
+}
+@media(max-width:768px){
+  .navbar .container{padding:10px 16px}.navbar h1{font-size:1rem !important}.navbar p{display:none}
+  .hero-section{min-height:420px;padding:40px 16px}
+  .hero-section h1{font-size:1.8rem !important}
+  .grid.grid-cols-4,.grid.lg\:grid-cols-4{grid-template-columns:repeat(2,1fr) !important}
+  .grid.grid-cols-3,.grid.lg\:grid-cols-3,.grid.md\:grid-cols-3{grid-template-columns:repeat(1,1fr) !important}
+  .grid.md\:grid-cols-2{grid-template-columns:repeat(1,1fr) !important}
+  .dashboard-content{margin-left:0;padding:12px}
+  .custom-table th,.custom-table td{padding:8px 10px;font-size:13px}
+  .login-card{max-width:100%}
+}
+@media(max-width:480px){
+  body{font-size:14px}
+  .hero-section h1{font-size:1.3rem !important}
+  .btn-primary,.btn-secondary{padding:9px 16px;font-size:.9rem}
+  .grid.grid-cols-4,.grid.lg\:grid-cols-4,.grid.md\:grid-cols-2{grid-template-columns:repeat(1,1fr) !important}
+  .calendar-day{width:30px;height:30px;font-size:11px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="mainNavbar">
+  <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+    <div class="flex items-center cursor-pointer" onclick="navigateTo('home')">
+      <div class="w-12 h-12 rounded-full bg-white flex items-center justify-center mr-3"><i class="fas fa-university text-blue-900 text-xl"></i></div>
+      <div><h1 class="text-white text-lg font-bold">National Institute of Technology</h1><p class="text-blue-200 text-xs">Excellence in Engineering Education</p></div>
+    </div>
+    <div class="hidden md:flex items-center space-x-1">
+      <a class="nav-link" onclick="navigateTo('home')">Home</a>
+      <a class="nav-link" onclick="navigateTo('about')">About</a>
+      <a class="nav-link" onclick="navigateTo('departments')">Departments</a>
+      <a class="nav-link" onclick="navigateTo('contact')">Contact</a>
+      <a class="nav-link" onclick="navigateTo('student-login')">Student Login</a>
+      <a class="nav-link" style="background:#0f6e56;border-radius:6px;padding:6px 14px;font-size:.85rem" href="teacher.html" target="_blank"><i class="fas fa-chalkboard-teacher mr-1"></i>Teacher Login</a>
+    </div>
+    <div class="md:hidden"><button class="text-white p-2" onclick="toggleMobileMenu()"><i class="fas fa-bars text-xl"></i></button></div>
+  </div>
+  <div id="mobileMenu" class="hidden md:hidden bg-blue-800">
+    <div class="container mx-auto px-4 py-3 flex flex-col space-y-2">
+      <a class="nav-link" onclick="navigateTo('home');toggleMobileMenu()">Home</a>
+      <a class="nav-link" onclick="navigateTo('about');toggleMobileMenu()">About</a>
+      <a class="nav-link" onclick="navigateTo('departments');toggleMobileMenu()">Departments</a>
+      <a class="nav-link" onclick="navigateTo('contact');toggleMobileMenu()">Contact</a>
+      <a class="nav-link" onclick="navigateTo('student-login');toggleMobileMenu()">Student Login</a>
+      <a class="nav-link" href="teacher.html" target="_blank"><i class="fas fa-chalkboard-teacher mr-1"></i>Teacher Login</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ======== HOME ======== -->
+<section id="page-home" class="page-section active">
+  <div class="hero-section">
+    <div class="hero-content fade-in" style="max-width:800px;padding:0 20px">
+      <h1 class="text-4xl md:text-6xl font-bold mb-6">Welcome to National Institute of Technology</h1>
+      <p class="text-xl md:text-2xl mb-8 font-light">Empowering Future Engineers with Excellence in Education, Research, and Innovation</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a class="btn-primary text-lg px-8 py-3" onclick="navigateTo('about')">Learn More</a>
+        <a class="btn-secondary text-lg px-8 py-3" onclick="navigateTo('student-login')">Student Portal</a>
+      </div>
+    </div>
+  </div>
+  <div class="container mx-auto px-4 py-16">
+    <div class="text-center mb-12"><h2 class="text-3xl md:text-4xl font-bold section-title mx-auto">College Overview</h2><p class="mt-8 text-gray-600 max-w-3xl mx-auto">National Institute of Technology is a premier engineering institution established in 1955.</p></div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div class="custom-card p-6 text-center"><div class="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center mx-auto mb-4"><i class="fas fa-user-graduate text-blue-600 text-2xl"></i></div><h3 class="text-xl font-bold mb-2">2500+ Students</h3><p class="text-gray-600">Studying across various engineering disciplines</p></div>
+      <div class="custom-card p-6 text-center"><div class="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-4"><i class="fas fa-chalkboard-teacher text-green-600 text-2xl"></i></div><h3 class="text-xl font-bold mb-2">150+ Faculty</h3><p class="text-gray-600">Highly qualified and experienced professors</p></div>
+      <div class="custom-card p-6 text-center"><div class="w-16 h-16 rounded-full bg-yellow-100 flex items-center justify-center mx-auto mb-4"><i class="fas fa-award text-yellow-600 text-2xl"></i></div><h3 class="text-xl font-bold mb-2">NAAC A++ Grade</h3><p class="text-gray-600">Highest accreditation for academic excellence</p></div>
+      <div class="custom-card p-6 text-center"><div class="w-16 h-16 rounded-full bg-red-100 flex items-center justify-center mx-auto mb-4"><i class="fas fa-building text-red-600 text-2xl"></i></div><h3 class="text-xl font-bold mb-2">50+ Labs</h3><p class="text-gray-600">State-of-the-art laboratory facilities</p></div>
+    </div>
+  </div>
+  <div class="bg-gray-100 py-16">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-12"><h2 class="text-3xl md:text-4xl font-bold section-title mx-auto">Our Courses</h2></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="custom-card overflow-hidden"><img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&q=80" alt="AINML" class="w-full h-48 object-cover"><div class="p-6"><h3 class="text-xl font-bold mb-2">Artificial Intelligence & Machine Learning</h3><p class="text-gray-600 mb-4">4 Years Full-Time B.Tech Program</p><a class="text-blue-600 font-medium hover:text-blue-800 cursor-pointer" onclick="navigateTo('departments')">Learn More <i class="fas fa-arrow-right ml-1"></i></a></div></div>
+        <div class="custom-card overflow-hidden"><img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&q=80" alt="CSE" class="w-full h-48 object-cover"><div class="p-6"><h3 class="text-xl font-bold mb-2">Computer Science & Engineering</h3><p class="text-gray-600 mb-4">4 Years Full-Time B.Tech Program</p><a class="text-blue-600 font-medium hover:text-blue-800 cursor-pointer" onclick="navigateTo('departments')">Learn More <i class="fas fa-arrow-right ml-1"></i></a></div></div>
+        <div class="custom-card overflow-hidden"><img src="https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?w=600&q=80" alt="ECE" class="w-full h-48 object-cover"><div class="p-6"><h3 class="text-xl font-bold mb-2">Electronics & Communication Engineering</h3><p class="text-gray-600 mb-4">4 Years Full-Time B.Tech Program</p><a class="text-blue-600 font-medium hover:text-blue-800 cursor-pointer" onclick="navigateTo('departments')">Learn More <i class="fas fa-arrow-right ml-1"></i></a></div></div>
+        <div class="custom-card overflow-hidden"><img src="https://images.unsplash.com/photo-1590012314607-cda9d9b699ae?w=600&q=80" alt="EEE" class="w-full h-48 object-cover"><div class="p-6"><h3 class="text-xl font-bold mb-2">Electrical & Electronics Engineering</h3><p class="text-gray-600 mb-4">4 Years Full-Time B.Tech Program</p><a class="text-blue-600 font-medium hover:text-blue-800 cursor-pointer" onclick="navigateTo('departments')">Learn More <i class="fas fa-arrow-right ml-1"></i></a></div></div>
+        <div class="custom-card overflow-hidden"><img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=600&q=80" alt="Mechanical" class="w-full h-48 object-cover"><div class="p-6"><h3 class="text-xl font-bold mb-2">Mechanical Engineering</h3><p class="text-gray-600 mb-4">4 Years Full-Time B.Tech Program</p><a class="text-blue-600 font-medium hover:text-blue-800 cursor-pointer" onclick="navigateTo('departments')">Learn More <i class="fas fa-arrow-right ml-1"></i></a></div></div>
+        <div class="custom-card overflow-hidden flex items-center justify-center bg-blue-900 text-white p-6 cursor-pointer" onclick="navigateTo('departments')"><div class="text-center"><h3 class="text-xl font-bold mb-2">M.Tech Programs</h3><p class="mb-4">2 Years Full-Time Programs</p><span class="text-yellow-400 font-medium">Explore M.Tech <i class="fas fa-arrow-right ml-1"></i></span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="bg-gray-100 py-16">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-12"><h2 class="text-3xl md:text-4xl font-bold section-title mx-auto">Latest News & Events</h2></div>
+      <div id="homeNewsFeed" class="grid grid-cols-1 md:grid-cols-3 gap-8"></div>
+    </div>
+  </div>
+  <div class="container mx-auto px-4 py-16">
+    <div class="text-center mb-12"><h2 class="text-3xl md:text-4xl font-bold section-title mx-auto">College Gallery</h2></div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="relative group overflow-hidden rounded-lg gallery-item"><img src="https://images.unsplash.com/photo-1562774053-701939374585?w=400&q=80" class="gallery-img"><div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-50 transition-all duration-500 flex items-center justify-center"><p class="text-white opacity-0 group-hover:opacity-100 font-medium">Main Building</p></div></div>
+      <div class="relative group overflow-hidden rounded-lg gallery-item"><img src="https://images.unsplash.com/photo-1523050854058-8df90110c476?w=400&q=80" class="gallery-img"><div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-50 transition-all duration-500 flex items-center justify-center"><p class="text-white opacity-0 group-hover:opacity-100 font-medium">Campus View</p></div></div>
+      <div class="relative group overflow-hidden rounded-lg gallery-item"><img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=400&q=80" class="gallery-img"><div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-50 transition-all duration-500 flex items-center justify-center"><p class="text-white opacity-0 group-hover:opacity-100 font-medium">Central Library</p></div></div>
+      <div class="relative group overflow-hidden rounded-lg gallery-item"><img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=400&q=80" class="gallery-img"><div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-50 transition-all duration-500 flex items-center justify-center"><p class="text-white opacity-0 group-hover:opacity-100 font-medium">Smart Classroom</p></div></div>
+      <div class="relative group overflow-hidden rounded-lg gallery-item"><img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?w=400&q=80" class="gallery-img"><div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-50 transition-all duration-500 flex items-center justify-center"><p class="text-white opacity-0 group-hover:opacity-100 font-medium">Computer Lab</p></div></div>
+      <div class="relative group overflow-hidden rounded-lg gallery-item"><img src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?w=400&q=80" class="gallery-img"><div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-50 transition-all duration-500 flex items-center justify-center"><p class="text-white opacity-0 group-hover:opacity-100 font-medium">Sports Ground</p></div></div>
+      <div class="relative group overflow-hidden rounded-lg gallery-item"><img src="https://images.unsplash.com/photo-1567521464027-f127ff144326?w=400&q=80" class="gallery-img"><div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-50 transition-all duration-500 flex items-center justify-center"><p class="text-white opacity-0 group-hover:opacity-100 font-medium">Auditorium</p></div></div>
+      <div class="relative group overflow-hidden rounded-lg gallery-item"><img src="https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?w=400&q=80" class="gallery-img"><div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-50 transition-all duration-500 flex items-center justify-center"><p class="text-white opacity-0 group-hover:opacity-100 font-medium">ECE Lab</p></div></div>
+    </div>
+  </div>
+  <div class="bg-gray-100 py-16">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-12"><h2 class="text-3xl md:text-4xl font-bold section-title mx-auto">Contact Information</h2></div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="custom-card p-6 text-center cursor-pointer" onclick="navigateTo('contact')"><div class="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center mx-auto mb-4"><i class="fas fa-map-marker-alt text-blue-600 text-2xl"></i></div><h3 class="text-xl font-bold mb-2">Address</h3><p class="text-gray-600">NIT, Engineering College Road<br>Hyderabad, Telangana - 500001</p></div>
+        <div class="custom-card p-6 text-center cursor-pointer" onclick="navigateTo('contact')"><div class="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-4"><i class="fas fa-phone-alt text-green-600 text-2xl"></i></div><h3 class="text-xl font-bold mb-2">Phone</h3><p class="text-gray-600">+91 40 2345 6789</p></div>
+        <div class="custom-card p-6 text-center cursor-pointer" onclick="navigateTo('contact')"><div class="w-16 h-16 rounded-full bg-yellow-100 flex items-center justify-center mx-auto mb-4"><i class="fas fa-envelope text-yellow-600 text-2xl"></i></div><h3 class="text-xl font-bold mb-2">Email</h3><p class="text-gray-600">info@nithyderabad.edu</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== ABOUT ======== -->
+<section id="page-about" class="page-section">
+  <div class="bg-blue-900 text-white py-20"><div class="container mx-auto px-4 text-center"><h1 class="text-4xl md:text-5xl font-bold mb-4">About Our Institution</h1><p class="text-xl text-blue-200">Discover the Legacy of Excellence in Engineering Education</p></div></div>
+  <div class="container mx-auto px-4 py-16"><div class="flex flex-col md:flex-row items-center gap-12"><div class="w-full md:w-1/2"><img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=600&q=80" alt="Campus" class="w-full rounded-lg shadow-lg"></div><div class="w-full md:w-1/2"><h2 class="text-3xl font-bold mb-6 section-title">Our History</h2><p class="text-gray-600 mb-4">National Institute of Technology was established in 1955 as a premier engineering institution. Starting with just three departments and 150 students, we have grown to five major engineering departments with over 2500 students.</p><p class="text-gray-600">Our alumni network of more than 50,000 engineers serves in leading positions across the globe.</p></div></div></div>
+  <div class="bg-gray-100 py-16"><div class="container mx-auto px-4"><div class="grid grid-cols-1 md:grid-cols-2 gap-8"><div class="custom-card p-8"><div class="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center mb-6"><i class="fas fa-eye text-blue-600 text-2xl"></i></div><h2 class="text-2xl font-bold mb-4">Our Vision</h2><p class="text-gray-600">To be a globally recognized center of excellence in engineering education, research, and innovation.</p></div><div class="custom-card p-8"><div class="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center mb-6"><i class="fas fa-bullseye text-green-600 text-2xl"></i></div><h2 class="text-2xl font-bold mb-4">Our Mission</h2><p class="text-gray-600">To provide quality engineering education through comprehensive curriculum, state-of-the-art facilities, and experienced faculty.</p></div></div></div></div>
+</section>
+
+<!-- ======== DEPARTMENTS ======== -->
+<section id="page-departments" class="page-section">
+  <div class="bg-blue-900 text-white py-20"><div class="container mx-auto px-4 text-center"><h1 class="text-4xl md:text-5xl font-bold mb-4">Academic Departments</h1></div></div>
+  <div class="container mx-auto px-4 py-8"><div class="flex flex-wrap justify-center border-b"><button class="tab-btn active" onclick="showDept('ainml',this)">AINML</button><button class="tab-btn" onclick="showDept('cse',this)">CSE</button><button class="tab-btn" onclick="showDept('ece',this)">ECE</button><button class="tab-btn" onclick="showDept('eee',this)">EEE</button><button class="tab-btn" onclick="showDept('mech',this)">Mechanical</button></div></div>
+  <div id="dept-ainml" class="dept-section container mx-auto px-4 pb-16"><div class="flex flex-col md:flex-row gap-8 mb-12"><div class="w-full md:w-1/3"><img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=400&q=80" class="w-full rounded-lg shadow-lg"></div><div class="w-full md:w-2/3"><h2 class="text-3xl font-bold mb-4 section-title">Artificial Intelligence & Machine Learning</h2><p class="text-gray-600 mb-4">Established in 2020, the AINML department offers a comprehensive B.Tech program covering AI fundamentals, machine learning, deep learning, NLP, and computer vision.</p></div></div><h3 class="text-2xl font-bold mb-6">Faculty Members</h3><div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12"><div class="custom-card p-6 text-center"><div class="w-24 h-24 rounded-full bg-gray-200 mx-auto mb-4 overflow-hidden"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&q=80" class="w-full h-full object-cover"></div><h4 class="font-bold">Dr. Ananya Sharma</h4><p class="text-gray-500">Professor & Head</p></div><div class="custom-card p-6 text-center"><div class="w-24 h-24 rounded-full bg-gray-200 mx-auto mb-4 overflow-hidden"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&q=80" class="w-full h-full object-cover"></div><h4 class="font-bold">Dr. Rahul Verma</h4><p class="text-gray-500">Associate Professor</p></div><div class="custom-card p-6 text-center"><div class="w-24 h-24 rounded-full bg-gray-200 mx-auto mb-4 overflow-hidden"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&q=80" class="w-full h-full object-cover"></div><h4 class="font-bold">Dr. Priya Patel</h4><p class="text-gray-500">Assistant Professor</p></div></div></div>
+  <div id="dept-cse" class="dept-section container mx-auto px-4 pb-16" style="display:none"><div class="flex flex-col md:flex-row gap-8 mb-12"><div class="w-full md:w-1/3"><img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400&q=80" class="w-full rounded-lg shadow-lg"></div><div class="w-full md:w-2/3"><h2 class="text-3xl font-bold mb-4 section-title">Computer Science & Engineering</h2><p class="text-gray-600">Established in 1985, CSE covers programming, data structures, algorithms, databases, OS, networks, cloud computing and cybersecurity.</p></div></div></div>
+  <div id="dept-ece" class="dept-section container mx-auto px-4 pb-16" style="display:none"><div class="flex flex-col md:flex-row gap-8 mb-12"><div class="w-full md:w-1/3"><img src="https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?w=400&q=80" class="w-full rounded-lg shadow-lg"></div><div class="w-full md:w-2/3"><h2 class="text-3xl font-bold mb-4 section-title">Electronics & Communication Engineering</h2><p class="text-gray-600">Established in 1960, ECE covers analog/digital electronics, communication systems, signal processing, VLSI design.</p></div></div></div>
+  <div id="dept-eee" class="dept-section container mx-auto px-4 pb-16" style="display:none"><div class="flex flex-col md:flex-row gap-8 mb-12"><div class="w-full md:w-1/3"><img src="https://images.unsplash.com/photo-1590012314607-cda9d9b699ae?w=400&q=80" class="w-full rounded-lg shadow-lg"></div><div class="w-full md:w-2/3"><h2 class="text-3xl font-bold mb-4 section-title">Electrical & Electronics Engineering</h2><p class="text-gray-600">One of the founding departments from 1955, EEE covers electrical machines, power systems, control systems.</p></div></div></div>
+  <div id="dept-mech" class="dept-section container mx-auto px-4 pb-16" style="display:none"><div class="flex flex-col md:flex-row gap-8 mb-12"><div class="w-full md:w-1/3"><img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=400&q=80" class="w-full rounded-lg shadow-lg"></div><div class="w-full md:w-2/3"><h2 class="text-3xl font-bold mb-4 section-title">Mechanical Engineering</h2><p class="text-gray-600">Established in 1955, Mechanical Engineering covers thermodynamics, fluid mechanics, manufacturing, machine design.</p></div></div></div>
+</section>
+
+<!-- ======== CONTACT ======== -->
+<section id="page-contact" class="page-section">
+  <div class="bg-blue-900 text-white py-20"><div class="container mx-auto px-4 text-center"><h1 class="text-4xl md:text-5xl font-bold mb-4">Contact Us</h1><p class="text-xl text-blue-200">We'd Love to Hear From You</p></div></div>
+  <div class="container mx-auto px-4 py-16"><div class="grid grid-cols-1 lg:grid-cols-2 gap-12"><div><h2 class="text-3xl font-bold mb-6 section-title">Send Us a Message</h2><div class="ui form"><div class="two fields"><div class="field"><label>First Name</label><input type="text" placeholder="First Name"></div><div class="field"><label>Last Name</label><input type="text" placeholder="Last Name"></div></div><div class="field"><label>Email</label><input type="email" placeholder="Your Email"></div><div class="field"><label>Message</label><textarea rows="4" placeholder="Your Message"></textarea></div><button class="btn-primary" onclick="showToast('Message sent!')">Send Message</button></div></div><div><h2 class="text-3xl font-bold mb-6 section-title">Contact Information</h2><div class="space-y-6"><div class="flex items-start"><div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center mr-4 flex-shrink-0"><i class="fas fa-map-marker-alt text-blue-600"></i></div><div><h3 class="font-bold text-lg">Address</h3><p class="text-gray-600">NIT, Engineering College Road, Hyderabad - 500001</p></div></div><div class="flex items-start"><div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center mr-4 flex-shrink-0"><i class="fas fa-phone-alt text-green-600"></i></div><div><h3 class="font-bold text-lg">Phone</h3><p class="text-gray-600">+91 40 2345 6789</p></div></div></div></div></div></div>
+</section>
+
+<!-- ======== STUDENT LOGIN ======== -->
+<section id="page-student-login" class="page-section">
+  <div class="login-container">
+    <div class="login-card">
+      <div class="login-header"><div class="w-20 h-20 rounded-full bg-white bg-opacity-20 flex items-center justify-center mx-auto mb-4"><i class="fas fa-user-graduate text-3xl"></i></div><h2 class="text-2xl font-bold">Student Portal</h2><p>National Institute of Technology</p></div>
+      <div class="login-body">
+        <div class="ui form">
+          <div class="field"><label>College Email</label><div class="ui left icon input"><i class="envelope icon"></i><input type="email" id="studentEmail" placeholder="yourname@nithyderabad.edu"></div></div>
+          <div class="field"><label>Password</label><div class="ui left icon input"><i class="lock icon"></i><input type="password" id="studentPassword" placeholder="Enter your password"></div></div>
+          <button class="btn-primary w-full py-3 text-lg" onclick="studentLogin()">Login</button>
+          <div class="ui message mt-4"><div class="header">Demo Credentials</div><p id="demoCredMsg">Loading...</p></div>
+          <div id="studentLoginError" class="ui negative message" style="display:none"><p id="studentLoginErrorMsg">Invalid email or password.</p></div>
+        </div>
+        <div style="margin-top:16px;padding:12px;background:#f0fdf4;border-radius:8px;text-align:center;border:1px solid #bbf7d0">
+          <p style="font-size:13px;color:#065f46"><i class="fas fa-chalkboard-teacher mr-1"></i>Are you a Teacher? <a href="teacher.html" target="_blank" style="color:#0f6e56;font-weight:700;text-decoration:underline">Click here for Teacher Portal</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== STUDENT DASHBOARD ======== -->
+<section id="page-student-dashboard" class="page-section">
+  <div class="dashboard-sidebar" id="studentSidebar">
+    <div class="p-4 border-b border-white border-opacity-10">
+      <div class="flex items-center">
+        <div class="w-12 h-12 rounded-full overflow-hidden mr-3 bg-white bg-opacity-20 flex items-center justify-center" id="sSidebarAvatar"><i class="fas fa-user-graduate text-white text-lg"></i></div>
+        <div><h3 class="text-white font-bold text-sm" id="sSidebarName">Student</h3><p class="text-blue-200 text-xs" id="sSidebarBranch">Branch</p></div>
+      </div>
+    </div>
+    <nav class="mt-4">
+      <a class="sidebar-link active" onclick="showStudentSection('profile',this)"><i class="fas fa-user"></i><span>My Profile</span></a>
+      <a class="sidebar-link" onclick="showStudentSection('attendance',this)"><i class="fas fa-calendar-check"></i><span>Attendance</span></a>
+      <a class="sidebar-link" onclick="showStudentSection('mark',this)"><i class="fas fa-fingerprint"></i><span>Mark Attendance</span></a>
+      <a class="sidebar-link" onclick="showStudentSection('academics',this)"><i class="fas fa-book"></i><span>Academics</span></a>
+      <a class="sidebar-link" onclick="studentLogout()"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+    </nav>
+  </div>
+  <div class="dashboard-content">
+    <div class="dashboard-header">
+      <div class="flex items-center"><button class="mr-4 text-gray-600 md:hidden" onclick="document.getElementById('studentSidebar').classList.toggle('mobile-open')"><i class="fas fa-bars text-xl"></i></button><h2 class="text-xl font-bold" id="studentSectionTitle">My Profile</h2></div>
+      <div class="flex items-center"><div class="w-8 h-8 rounded-full overflow-hidden bg-blue-100 flex items-center justify-center mr-2" id="sHeaderAvatar"><i class="fas fa-user text-blue-600 text-sm"></i></div><span class="hidden md:inline font-medium" id="sHeaderName">Student</span></div>
+    </div>
+
+    <!-- PROFILE -->
+    <div id="student-profile" class="student-section">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="profile-card">
+          <div class="profile-header"><div class="profile-avatar" id="spAvatarWrap"><img id="spAvatarImg" src="" alt="" class="w-full h-full object-cover hidden"><div id="spAvatarFallback" class="w-full h-full bg-blue-100 flex items-center justify-center"><i class="fas fa-user text-blue-600 text-3xl"></i></div></div></div>
+          <div class="p-6 text-center mt-16">
+            <h2 class="text-2xl font-bold" id="spName">-</h2>
+            <p class="text-gray-500" id="spRoll">-</p>
+            <div class="mt-4"><span class="badge badge-info" id="spBranch">-</span> <span class="badge badge-success" id="spSem">-</span></div>
+            <div class="mt-6"><div class="flex justify-between mb-2"><span class="text-gray-600">Attendance</span><span class="font-bold" id="spAtt">0%</span></div><div class="w-full bg-gray-200 rounded-full h-2.5"><div class="bg-blue-600 h-2.5 rounded-full" id="spAttBar" style="width:0%"></div></div></div>
+          </div>
+        </div>
+        <div class="lg:col-span-2">
+          <div class="custom-card p-6 mb-6"><h3 class="text-xl font-bold mb-4">Personal Information</h3><div class="grid grid-cols-1 md:grid-cols-2 gap-4"><div><p class="text-gray-500 text-sm">Email</p><p class="font-medium" id="spEmail">-</p></div><div><p class="text-gray-500 text-sm">Phone</p><p class="font-medium" id="spPhone">-</p></div><div><p class="text-gray-500 text-sm">Percentage</p><p class="font-medium" id="spPerc">-</p></div><div><p class="text-gray-500 text-sm">Status</p><p class="font-medium"><span class="badge badge-success">Active</span></p></div></div></div>
+          <div class="custom-card p-6"><h3 class="text-xl font-bold mb-4">Skills</h3><div class="flex flex-wrap gap-2" id="spSkills"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ATTENDANCE VIEW -->
+    <div id="student-attendance" class="student-section" style="display:none">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+        <div class="stat-card blue"><p class="text-gray-500 text-sm">Total Classes</p><h3 class="text-2xl font-bold mt-1" id="saTotal">0</h3></div>
+        <div class="stat-card green"><p class="text-gray-500 text-sm">Attended</p><h3 class="text-2xl font-bold mt-1" id="saAttended">0</h3></div>
+        <div class="stat-card yellow"><p class="text-gray-500 text-sm">Percentage</p><h3 class="text-2xl font-bold mt-1" id="saPerc">0%</h3></div>
+      </div>
+      <div class="custom-card p-6">
+        <div class="flex justify-between items-center mb-6"><h3 class="text-xl font-bold">Attendance Calendar</h3><div class="flex space-x-4"><button class="btn-primary" onclick="changeMonth(-1)"><i class="fas fa-chevron-left"></i></button><span class="flex items-center font-bold" id="calMonth">Jun 2024</span><button class="btn-primary" onclick="changeMonth(1)"><i class="fas fa-chevron-right"></i></button></div></div>
+        <div class="flex justify-center mb-4 gap-4"><div class="flex items-center"><div class="w-4 h-4 rounded-full bg-green-500 mr-2"></div><span class="text-sm text-gray-600">Present</span></div><div class="flex items-center"><div class="w-4 h-4 rounded-full bg-red-500 mr-2"></div><span class="text-sm text-gray-600">Absent</span></div></div>
+        <div class="grid grid-cols-7 gap-2" id="calGrid"></div>
+      </div>
+    </div>
+
+    <!-- ★★ MARK ATTENDANCE SECTION (NEW) ★★ -->
+    <div id="student-mark" class="student-section" style="display:none">
+      <div class="custom-card p-6 mb-6" style="border-left:4px solid #1e3a5f;background:linear-gradient(135deg,#f0f4ff,#fff)">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0"><i class="fas fa-fingerprint text-blue-600 text-xl"></i></div>
+          <div>
+            <h3 class="font-bold text-blue-900 mb-1">Self Attendance Marking</h3>
+            <p class="text-blue-700 text-sm">Mark your attendance using Fingerprint Scan, Face Recognition, or Manual confirmation. Attendance is recorded for today and syncs with the admin panel.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Today's Status -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+        <div class="stat-card blue"><p class="text-gray-500 text-sm">Today's Date</p><h3 class="text-lg font-bold mt-1" id="markTodayDate">-</h3></div>
+        <div class="stat-card green"><p class="text-gray-500 text-sm">Today's Status</p><h3 class="text-lg font-bold mt-1" id="markTodayStatus">Not Marked</h3></div>
+        <div class="stat-card yellow"><p class="text-gray-500 text-sm">Overall Attendance</p><h3 class="text-xl font-bold mt-1" id="markOvAtt">0%</h3></div>
+      </div>
+
+      <!-- Method Selection -->
+      <div class="custom-card p-6 mb-6">
+        <h3 class="text-xl font-bold mb-4">Choose Marking Method</h3>
+        <div class="mark-methods">
+          <button class="mark-btn selected" id="mbFP" onclick="selectMarkMethod('fingerprint',this)"><i class="fas fa-fingerprint mr-2"></i>Fingerprint Scan</button>
+          <button class="mark-btn" id="mbFace" onclick="selectMarkMethod('face',this)"><i class="fas fa-camera mr-2"></i>Face Recognition</button>
+          <button class="mark-btn" id="mbManual" onclick="selectMarkMethod('manual',this)"><i class="fas fa-hand-paper mr-2"></i>Manual Mark</button>
+        </div>
+
+        <!-- Fingerprint UI -->
+        <div id="markFP" class="mt-6 text-center" style="padding:20px;background:#f8fafc;border-radius:12px">
+          <div class="scan-ring" id="fpRing" style="margin:0 auto 16px">
+            <i class="fas fa-fingerprint" style="font-size:3.5rem;color:#1e3a5f;position:relative;z-index:1"></i>
+          </div>
+          <p class="font-bold mb-2" id="fpTitle">Place your finger on the scanner</p>
+          <p class="text-gray-500 text-sm mb-4" id="fpStatus">Waiting for fingerprint...</p>
+          <button class="btn-primary" onclick="simulateStudentScan('fingerprint')"><i class="fas fa-fingerprint mr-2"></i>Scan Now</button>
+        </div>
+
+        <!-- Face UI -->
+        <div id="markFace" class="mt-6 text-center" style="display:none;padding:20px;background:#f8fafc;border-radius:12px">
+          <div class="scan-ring" id="faceRing" style="margin:0 auto 16px">
+            <i class="fas fa-camera" style="font-size:3.5rem;color:#1e3a5f;position:relative;z-index:1"></i>
+          </div>
+          <p class="font-bold mb-2" id="faceTitle">Look at the camera</p>
+          <p class="text-gray-500 text-sm mb-4" id="faceStatus">Initializing face recognition...</p>
+          <button class="btn-primary" onclick="simulateStudentScan('face')"><i class="fas fa-camera mr-2"></i>Start Face Scan</button>
+        </div>
+
+        <!-- Manual UI -->
+        <div id="markManual" class="mt-6" style="display:none;padding:20px;background:#f8fafc;border-radius:12px">
+          <div class="text-center mb-4">
+            <i class="fas fa-clipboard-check text-blue-600" style="font-size:3rem;display:block;margin-bottom:12px"></i>
+            <p class="font-bold mb-1">Manual Attendance Confirmation</p>
+            <p class="text-gray-500 text-sm">Confirm your presence for today's class</p>
+          </div>
+          <div style="background:#fff3cd;border:1px solid #ffc107;border-radius:8px;padding:12px;margin-bottom:16px;text-align:center">
+            <p class="text-sm" style="color:#856404"><i class="fas fa-exclamation-triangle mr-1"></i>Manual marking is subject to teacher verification</p>
+          </div>
+          <div style="display:flex;gap:10px;justify-content:center">
+            <button class="btn-green" onclick="confirmManualAttendance()"><i class="fas fa-check mr-2"></i>Mark Present</button>
+            <button style="background:#dc3545;color:#fff;border:none;padding:10px 20px;border-radius:6px;cursor:pointer;font-weight:500" onclick="markStudentAbsent()"><i class="fas fa-times mr-2"></i>Mark Absent</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Attendance History -->
+      <div class="custom-card p-6">
+        <h3 class="text-xl font-bold mb-4">Recent Attendance (Last 7 Days)</h3>
+        <div id="recentAtt"></div>
+      </div>
+    </div>
+
+    <!-- ACADEMICS -->
+    <div id="student-academics" class="student-section" style="display:none">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="custom-card p-6"><h3 class="text-xl font-bold mb-4">Semester Details</h3><div class="space-y-4"><div class="flex justify-between items-center p-3 bg-gray-100 rounded-lg"><span>Semester</span><span class="badge badge-info" id="sacSem">-</span></div><div class="flex justify-between items-center p-3 bg-gray-100 rounded-lg"><span>Branch</span><span class="badge badge-success" id="sacBranch">-</span></div><div class="flex justify-between items-center p-3 bg-gray-100 rounded-lg"><span>Percentage</span><span class="font-bold" id="sacPerc">-</span></div><div class="flex justify-between items-center p-3 bg-gray-100 rounded-lg"><span>Attendance</span><span class="font-bold" id="sacAtt">-</span></div></div></div>
+        <div class="custom-card p-6"><h3 class="text-xl font-bold mb-4">Current Subjects</h3><div class="space-y-3" id="sacSubjects"></div></div>
+      </div>
+      <div class="custom-card p-6 mt-6"><h3 class="text-xl font-bold mb-4">Semester-wise Performance</h3><table class="custom-table"><thead><tr><th>Semester</th><th>SGPA</th><th>Percentage</th><th>Status</th></tr></thead><tbody id="sacPerfTable"></tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS MODAL -->
+<div class="ui modal" id="newsModal"><div class="header" id="newsModalTitle">News</div><div class="content" id="newsModalContent"></div><div class="actions"><div class="ui positive button" onclick="$('#newsModal').modal('hide')">Close</div></div></div>
+
+<!-- TOAST -->
+<div id="toast" style="position:fixed;top:20px;right:20px;z-index:9999;display:none"><div class="ui positive message" style="min-width:300px"><i class="close icon" onclick="$('#toast').hide()"></i><div class="header" id="toastMsg">Success</div></div></div>
+
+<!-- FOOTER -->
+<footer class="footer" id="mainFooter">
+  <div class="container mx-auto px-4">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div><div class="flex items-center mb-4 cursor-pointer" onclick="navigateTo('home')"><div class="w-12 h-12 rounded-full bg-white bg-opacity-10 flex items-center justify-center mr-3"><i class="fas fa-university text-xl"></i></div><div><h3 class="text-lg font-bold">NIT</h3><p class="text-blue-200 text-xs">National Institute of Technology</p></div></div><p class="text-blue-200 text-sm">Established in 1955, NIT is a premier engineering institution.</p></div>
+      <div><h3 class="text-lg font-bold mb-4">Quick Links</h3><ul class="space-y-2"><li><a href="#" onclick="navigateTo('home')">Home</a></li><li><a href="#" onclick="navigateTo('about')">About Us</a></li><li><a href="#" onclick="navigateTo('departments')">Departments</a></li><li><a href="teacher.html" target="_blank">Teacher Portal</a></li></ul></div>
+      <div><h3 class="text-lg font-bold mb-4">Departments</h3><ul class="space-y-2"><li><a href="#" onclick="navigateTo('departments')">AINML</a></li><li><a href="#" onclick="navigateTo('departments')">CSE</a></li><li><a href="#" onclick="navigateTo('departments')">ECE</a></li><li><a href="#" onclick="navigateTo('departments')">EEE</a></li><li><a href="#" onclick="navigateTo('departments')">Mechanical</a></li></ul></div>
+      <div><h3 class="text-lg font-bold mb-4">Contact Info</h3><ul class="space-y-2 text-blue-200 text-sm"><li><i class="fas fa-map-marker-alt mr-2"></i>NIT, Hyderabad - 500001</li><li><i class="fas fa-phone-alt mr-2"></i>+91 40 2345 6789</li><li><i class="fas fa-envelope mr-2"></i>info@nithyderabad.edu</li></ul></div>
+    </div>
+    <div class="footer-bottom text-center"><p class="text-blue-200 text-sm">&copy; 2024 National Institute of Technology. All Rights Reserved.</p></div>
+  </div>
+</footer>
+
+<script>
+// ── PHOTO POOLS ──
+const STUDENT_PHOTOS = {
+  male: ['https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&q=80','https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&q=80','https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&q=80','https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=150&q=80','https://images.unsplash.com/photo-1552058544-f2b08422138a?w=150&q=80','https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150&q=80','https://images.unsplash.com/photo-1560250097-0b93528c311a?w=150&q=80','https://images.unsplash.com/photo-1607990281513-2c110a25bd8c?w=150&q=80'],
+  female: ['https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&q=80','https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&q=80','https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150&q=80','https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&q=80','https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&q=80','https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&q=80']
+};
+function getPhoto(name, id) {
+  const femaleNames = ['Ananya','Diya','Myra','Sara','Aadhya','Kiara','Riya','Priya','Pooja','Neha','Divya','Lakshmi','Kavitha','Meera','Swathi','Priyanka','Anjali','Deepika','Shruti','Devi','Fatima','Geetha','Hema','Indira','Jayanthi','Kamala','Lalitha','Madhuri','Nirmala','Padma','Revathi','Sujatha','Uma','Vasundhara','Yamini','Zara','Sunita'];
+  const firstName = name.split(' ')[0];
+  const isFemale = femaleNames.some(fn => fn.toLowerCase() === firstName.toLowerCase());
+  const pool = isFemale ? STUDENT_PHOTOS.female : STUDENT_PHOTOS.male;
+  return pool[id % pool.length];
+}
+
+// ── DB ──
+function getStudents(){return JSON.parse(localStorage.getItem('nit_students')||'[]')}
+function setStudents(d){localStorage.setItem('nit_students',JSON.stringify(d))}
+function getTeachers(){return JSON.parse(localStorage.getItem('nit_teachers')||'[]')}
+function getAtt(){return JSON.parse(localStorage.getItem('nit_attendance')||'{}')}
+function setAtt(d){localStorage.setItem('nit_attendance',JSON.stringify(d))}
+function getNews(){return JSON.parse(localStorage.getItem('nit_news')||'[]')}
+
+// ── INIT ──
+function initData(){
+  const ver = localStorage.getItem('nit_version');
+  if(ver !== 'v3_photos'){
+    localStorage.removeItem('nit_students');
+    localStorage.removeItem('nit_teachers');
+    localStorage.removeItem('nit_attendance');
+    localStorage.setItem('nit_version','v3_photos');
+  }
+  if(getStudents().length>0)return;
+  const branches=['AINML','CSE','ECE','EEE','MECHANICAL'];
+  const fn=['Aarav','Vivaan','Aditya','Vihaan','Arjun','Sai','Reyansh','Krishna','Ishaan','Shaurya','Ananya','Diya','Myra','Sara','Aadhya','Kiara','Riya','Priya','Pooja','Neha','Rahul','Amit','Rohit','Vikram','Raj','Suresh','Mahesh','Kiran','Naveen','Pradeep','Divya','Lakshmi','Kavitha','Meera','Swathi','Priyanka','Anjali','Deepika','Shruti','Ravi','Sunil','Ganesh','Karthik','Harsha','Nithin','Pavan','Sandeep','Manoj','Ramesh','Sridhar'];
+  const ln=['Sharma','Verma','Patel','Reddy','Kumar','Singh','Gupta','Rao','Nair','Joshi','Mehta','Desai','Iyer','Krishnan','Murthy','Pillai','Naidu','Choudhary','Mishra','Saxena'];
+  const sk={AINML:['Python','TensorFlow','PyTorch','ML','DL','NLP','CV'],CSE:['C','C++','Java','Python','JavaScript','React','SQL'],ECE:['MATLAB','VLSI','Verilog','Embedded C','DSP'],EEE:['MATLAB','PLC','SCADA','Power Systems','Control'],MECHANICAL:['AutoCAD','SolidWorks','ANSYS','CNC','Thermodynamics']};
+  const sb={AINML:['AI Fundamentals','ML','DL','NLP','CV'],CSE:['Data Structures','Algorithms','DBMS','OS','Networks'],ECE:['Electronic Devices','Signals','Communication','VLSI'],EEE:['Electrical Circuits','Machines','Power Systems','Control'],MECHANICAL:['Thermodynamics','SOM','Fluid Mechanics','Manufacturing']};
+  let students=[],id=1;
+  branches.forEach(br=>{
+    for(let i=0;i<50;i++){
+      const name=fn[Math.floor(Math.random()*fn.length)]+' '+ln[Math.floor(Math.random()*ln.length)];
+      const sem=Math.floor(Math.random()*8)+1;
+      const bc=br==='MECHANICAL'?'ME':br;
+      const roll=bc+String(sem).padStart(2,'0')+String(i+1).padStart(3,'0');
+      const email=(name.split(' ')[0].toLowerCase()+name.split(' ')[1].toLowerCase()+(i+1))+'@nithyderabad.edu';
+      const phone='+91 '+Math.floor(Math.random()*9+7)+String(Math.floor(Math.random()*100000000)).padStart(8,'0');
+      students.push({id:id++,name,rollNumber:roll,branch:br,semester:sem,percentage:+(Math.random()*35+55).toFixed(1),attendance:+(Math.random()*30+65).toFixed(1),phone,email,password:'student123',skills:sk[br].sort(()=>0.5-Math.random()).slice(0,3),subjects:sb[br].slice(0,4+Math.floor(sem/2))});
+    }
+  });
+  setStudents(students);
+  if(!getTeachers().length){
+    localStorage.setItem('nit_teachers',JSON.stringify([
+      {name:'Dr. Ananya Sharma',id:'T001',qual:'Ph.D. ML, IIT Delhi',dept:'AINML',sub:'Machine Learning',exp:15,email:'ananya@nit.edu',mob:'+91 9876543210',password:'teacher123'},
+      {name:'Dr. Rahul Verma',id:'T002',qual:'Ph.D. CV, IISc',dept:'AINML',sub:'Computer Vision',exp:12,email:'rahul@nit.edu',mob:'+91 9876543211',password:'teacher123'},
+      {name:'Dr. Priya Patel',id:'T003',qual:'Ph.D. NLP, IIIT',dept:'AINML',sub:'NLP',exp:8,email:'priya@nit.edu',mob:'+91 9876543212',password:'teacher123'},
+      {name:'Dr. Vikram Singh',id:'T004',qual:'Ph.D. IIT Bombay',dept:'CSE',sub:'OS',exp:18,email:'vikram@nit.edu',mob:'+91 9876543213',password:'teacher123'},
+      {name:'Dr. Meera Gupta',id:'T005',qual:'Ph.D. NIT Trichy',dept:'CSE',sub:'Cybersecurity',exp:14,email:'meera@nit.edu',mob:'+91 9876543214',password:'teacher123'},
+      {name:'Dr. Arjun Reddy',id:'T006',qual:'Ph.D. JNTUH',dept:'CSE',sub:'Cloud Computing',exp:10,email:'arjun@nit.edu',mob:'+91 9876543215',password:'teacher123'},
+      {name:'Dr. Suresh Babu',id:'T007',qual:'Ph.D. VLSI, IIT Madras',dept:'ECE',sub:'VLSI Design',exp:20,email:'suresh@nit.edu',mob:'+91 9876543216',password:'teacher123'},
+      {name:'Dr. Kavitha Raman',id:'T008',qual:'Ph.D. DSP, NIT Calicut',dept:'ECE',sub:'DSP',exp:16,email:'kavitha@nit.edu',mob:'+91 9876543217',password:'teacher123'},
+      {name:'Dr. Rajesh Nair',id:'T009',qual:'Ph.D. Embedded, BITS',dept:'ECE',sub:'Embedded Systems',exp:9,email:'rajesh@nit.edu',mob:'+91 9876543218',password:'teacher123'},
+      {name:'Dr. Mohan Krishna',id:'T010',qual:'Ph.D. IIT Kharagpur',dept:'EEE',sub:'Power Systems',exp:22,email:'mohan@nit.edu',mob:'+91 9876543219',password:'teacher123'},
+      {name:'Dr. Lakshmi Devi',id:'T011',qual:'Ph.D. NIT Warangal',dept:'EEE',sub:'Control Systems',exp:13,email:'lakshmi@nit.edu',mob:'+91 9876543220',password:'teacher123'},
+      {name:'Dr. Srinivas Rao',id:'T012',qual:'Ph.D. JNTUK',dept:'EEE',sub:'Renewable Energy',exp:7,email:'srinivas@nit.edu',mob:'+91 9876543221',password:'teacher123'},
+      {name:'Dr. Rajesh Kumar',id:'T013',qual:'Ph.D. IIT Kanpur',dept:'MECHANICAL',sub:'Thermodynamics',exp:19,email:'rajeshk@nit.edu',mob:'+91 9876543222',password:'teacher123'},
+      {name:'Dr. Sunita Sharma',id:'T014',qual:'Ph.D. NIT Rourkela',dept:'MECHANICAL',sub:'Manufacturing',exp:11,email:'sunita@nit.edu',mob:'+91 9876543223',password:'teacher123'},
+      {name:'Dr. Anil Patel',id:'T015',qual:'Ph.D. BITS',dept:'MECHANICAL',sub:'Machine Design',exp:6,email:'anil@nit.edu',mob:'+91 9876543224',password:'teacher123'}
+    ]));
+  }
+  if(!getNews().length){
+    localStorage.setItem('nit_news',JSON.stringify([
+      {id:1,title:'Placement Drive 2024',date:'June 15, 2024',icon:'fas fa-newspaper',color:'blue',short:'Top companies visiting campus. Register by June 20.',full:'Google, Microsoft, Amazon visiting for 2024 placements. Register by June 20, 2024.'},
+      {id:2,title:'TechFest 2024 Winners',date:'June 10, 2024',icon:'fas fa-trophy',color:'green',short:'Students secured 1st in National Robotics Competition.',full:'First place at IIT Delhi National Robotics Competition. Second place in Hackathon.'},
+      {id:3,title:'International Conference on AI',date:'June 5, 2024',icon:'fas fa-calendar-alt',color:'yellow',short:'CSE Dept organizing AI Conference July 10-12.',full:'3-day International Conference on AI and ML from July 10-12, 2024.'}
+    ]));
+  }
+  const att={};
+  students.forEach(s=>{for(let d=1;d<=28;d++){const ds='2024-06-'+String(d).padStart(2,'0');if(new Date(ds).getDay()===0)return;if(!att[ds])att[ds]={};att[ds][s.rollNumber]=Math.random()>0.15?'present':'absent';}});
+  setAtt(att);
+}
+
+// ── HOME NEWS ──
+function renderHomeNews(){
+  const news=getNews();
+  const colorMap={blue:'bg-blue-100 text-blue-600',green:'bg-green-100 text-green-600',yellow:'bg-yellow-100 text-yellow-600',red:'bg-red-100 text-red-600'};
+  let h='';
+  news.forEach(n=>{const cc=colorMap[n.color]||colorMap.blue;h+=`<div class="custom-card p-6"><div class="flex items-center mb-4"><div class="w-12 h-12 rounded-full ${cc.split(' ')[0]} flex items-center justify-center mr-4"><i class="${n.icon} ${cc.split(' ')[1]}"></i></div><div><p class="text-sm text-gray-500">${n.date}</p><h3 class="font-bold">${n.title}</h3></div></div><p class="text-gray-600">${n.short}</p></div>`;});
+  const el=document.getElementById('homeNewsFeed');
+  if(el)el.innerHTML=h||'<div class="col-span-3 text-center text-gray-500">No news available</div>';
+}
+
+// ── NAVIGATION ──
+function navigateTo(page){
+  document.querySelectorAll('.page-section').forEach(s=>s.classList.remove('active'));
+  const el=document.getElementById('page-'+page);
+  if(el){el.classList.add('active');window.scrollTo(0,0);}
+  const isDash=['student-dashboard'].includes(page);
+  document.getElementById('mainNavbar').style.display=isDash?'none':'block';
+  document.getElementById('mainFooter').style.display=isDash?'none':'block';
+  if(page==='home')renderHomeNews();
+}
+function toggleMobileMenu(){document.getElementById('mobileMenu').classList.toggle('hidden')}
+function showDept(dept,btn){
+  document.querySelectorAll('.dept-section').forEach(d=>d.style.display='none');
+  document.getElementById('dept-'+dept).style.display='block';
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function showToast(msg){document.getElementById('toastMsg').textContent=msg;$('#toast').show();setTimeout(()=>$('#toast').hide(),3000)}
+
+// ── STUDENT LOGIN ──
+let currentStudent=null,calYear=2024,calMonth=5;
+let selectedMarkMethod = 'fingerprint';
+
+function studentLogin(){
+  const students=getStudents();
+  const email=document.getElementById('studentEmail').value,pass=document.getElementById('studentPassword').value;
+  const student=students.find(s=>s.email===email&&s.password===pass);
+  if(student){
+    currentStudent=student;
+    document.getElementById('studentLoginError').style.display='none';
+    navigateTo('student-dashboard');
+    loadStudentDashboard();
+  } else {
+    const students=getStudents();
+    const hint=students.length>0?students[0].email:'student@nithyderabad.edu';
+    document.getElementById('studentLoginErrorMsg').textContent='Invalid email or password. Try: '+hint+' / student123';
+    document.getElementById('studentLoginError').style.display='block';
+  }
+}
+function studentLogout(){currentStudent=null;navigateTo('home')}
+
+function loadStudentDashboard(){
+  if(!currentStudent)return;
+  currentStudent=getStudents().find(s=>s.id===currentStudent.id)||currentStudent;
+  const photo=getPhoto(currentStudent.name,currentStudent.id);
+  document.getElementById('sSidebarName').textContent=currentStudent.name.split(' ')[0];
+  document.getElementById('sSidebarBranch').textContent=currentStudent.branch+' | Sem '+currentStudent.semester;
+  document.getElementById('sHeaderName').textContent=currentStudent.name;
+  const img=document.getElementById('spAvatarImg');
+  img.src=photo;img.classList.remove('hidden');
+  document.getElementById('spAvatarFallback').classList.add('hidden');
+  document.getElementById('sHeaderAvatar').innerHTML='<img src="'+photo+'" class="w-full h-full object-cover" style="border-radius:50%">';
+  document.getElementById('sSidebarAvatar').innerHTML='<img src="'+photo+'" class="w-full h-full object-cover" style="border-radius:50%;width:48px;height:48px">';
+  document.getElementById('spName').textContent=currentStudent.name;
+  document.getElementById('spRoll').textContent=currentStudent.rollNumber;
+  document.getElementById('spBranch').textContent=currentStudent.branch;
+  document.getElementById('spSem').textContent='Sem '+currentStudent.semester;
+  document.getElementById('spAtt').textContent=currentStudent.attendance+'%';
+  document.getElementById('spAttBar').style.width=currentStudent.attendance+'%';
+  document.getElementById('spEmail').textContent=currentStudent.email;
+  document.getElementById('spPhone').textContent=currentStudent.phone;
+  document.getElementById('spPerc').textContent=currentStudent.percentage+'%';
+  document.getElementById('spSkills').innerHTML=(currentStudent.skills||[]).map(sk=>'<span class="badge badge-info">'+sk+'</span>').join('');
+  // Attendance stats
+  const att=getAtt();let total=0,present=0;
+  Object.keys(att).forEach(dt=>{if(att[dt][currentStudent.rollNumber]){total++;if(att[dt][currentStudent.rollNumber]==='present')present++;}});
+  document.getElementById('saTotal').textContent=total;
+  document.getElementById('saAttended').textContent=present;
+  document.getElementById('saPerc').textContent=total>0?((present/total)*100).toFixed(1)+'%':'0%';
+  // Academics
+  document.getElementById('sacSem').textContent='Sem '+currentStudent.semester;
+  document.getElementById('sacBranch').textContent=currentStudent.branch;
+  document.getElementById('sacPerc').textContent=currentStudent.percentage+'%';
+  document.getElementById('sacAtt').textContent=currentStudent.attendance+'%';
+  document.getElementById('sacSubjects').innerHTML=(currentStudent.subjects||[]).map(sub=>'<div class="flex justify-between items-center p-3 bg-gray-100 rounded-lg"><span class="font-medium">'+sub+'</span><span class="badge badge-success">Active</span></div>').join('');
+  let perfHtml='';
+  for(let i=1;i<currentStudent.semester;i++){const sgpa=(Math.random()*2+7).toFixed(2),perc=(Math.random()*20+70).toFixed(1);perfHtml+='<tr><td>Semester '+i+'</td><td>'+sgpa+'</td><td>'+perc+'%</td><td><span class="badge badge-success">Passed</span></td></tr>';}
+  document.getElementById('sacPerfTable').innerHTML=perfHtml||'<tr><td colspan="4" class="text-center text-gray-500">No previous semester data</td></tr>';
+  renderCalendar();
+}
+
+function showStudentSection(section,btn){
+  document.querySelectorAll('.student-section').forEach(s=>s.style.display='none');
+  document.getElementById('student-'+section).style.display='block';
+  const titles={profile:'My Profile',attendance:'Attendance',mark:'Mark Attendance',academics:'Academics'};
+  document.getElementById('studentSectionTitle').textContent=titles[section]||section;
+  document.querySelectorAll('#studentSidebar .sidebar-link').forEach(l=>l.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  document.getElementById('studentSidebar').classList.remove('mobile-open');
+  if(section==='mark') loadMarkAttSection();
+}
+
+function changeMonth(d){calMonth+=d;if(calMonth>11){calMonth=0;calYear++;}if(calMonth<0){calMonth=11;calYear--;}renderCalendar();}
+
+function renderCalendar(){
+  const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  document.getElementById('calMonth').textContent=months[calMonth]+' '+calYear;
+  const firstDay=new Date(calYear,calMonth,1).getDay(),daysInMonth=new Date(calYear,calMonth+1,0).getDate();
+  let html=['Su','Mo','Tu','We','Th','Fr','Sa'].map(d=>'<div class="text-center font-bold text-gray-500 text-sm py-2">'+d+'</div>').join('');
+  for(let i=0;i<firstDay;i++)html+='<div></div>';
+  const att=getAtt();
+  for(let d=1;d<=daysInMonth;d++){
+    const ds=calYear+'-'+String(calMonth+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+    const status=att[ds]&&currentStudent&&att[ds][currentStudent.rollNumber];
+    const cls=status==='present'?'present':status==='absent'?'absent':'';
+    const bg=!status?'bg-gray-100 text-gray-400':'';
+    html+='<div class="calendar-day '+cls+' '+bg+'">'+d+'</div>';
+  }
+  document.getElementById('calGrid').innerHTML=html;
+}
+
+// ── MARK ATTENDANCE SECTION ──
+function loadMarkAttSection(){
+  if(!currentStudent)return;
+  const today=new Date().toISOString().split('T')[0];
+  const att=getAtt();
+  const todayStatus=(att[today]&&att[today][currentStudent.rollNumber])||'Not Marked';
+  document.getElementById('markTodayDate').textContent=new Date().toLocaleDateString('en-IN',{weekday:'short',year:'numeric',month:'short',day:'numeric'});
+  const statusEl=document.getElementById('markTodayStatus');
+  if(todayStatus==='present'){statusEl.textContent='✅ Present';statusEl.style.color='#28a745';}
+  else if(todayStatus==='absent'){statusEl.textContent='❌ Absent';statusEl.style.color='#dc3545';}
+  else{statusEl.textContent='⏳ Not Marked';statusEl.style.color='#856404';}
+  document.getElementById('markOvAtt').textContent=currentStudent.attendance+'%';
+  renderRecentAttendance();
+  resetScanUI();
+}
+
+function renderRecentAttendance(){
+  const att=getAtt();
+  const dates=Object.keys(att).sort().reverse().slice(0,7);
+  if(!dates.length){document.getElementById('recentAtt').innerHTML='<p class="text-gray-500 text-center py-4">No attendance records yet</p>';return;}
+  let h='<div style="display:flex;flex-direction:column;gap:8px">';
+  dates.forEach(dt=>{
+    const status=(att[dt]&&att[dt][currentStudent.rollNumber])||'—';
+    const cls=status==='present'?'badge-success':status==='absent'?'badge-danger':'';
+    const formatted=new Date(dt).toLocaleDateString('en-IN',{weekday:'short',month:'short',day:'numeric'});
+    h+=`<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#f8fafc;border-radius:8px">
+      <span style="font-size:14px;font-weight:500">${formatted}</span>
+      <span class="badge ${cls}" style="${!cls?'color:#718096':''}">${status}</span>
+    </div>`;
+  });
+  h+='</div>';
+  document.getElementById('recentAtt').innerHTML=h;
+}
+
+function selectMarkMethod(method,btn){
+  selectedMarkMethod=method;
+  document.querySelectorAll('.mark-btn').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  document.getElementById('markFP').style.display='none';
+  document.getElementById('markFace').style.display='none';
+  document.getElementById('markManual').style.display='none';
+  if(method==='fingerprint')document.getElementById('markFP').style.display='block';
+  else if(method==='face')document.getElementById('markFace').style.display='block';
+  else document.getElementById('markManual').style.display='block';
+  resetScanUI();
+}
+
+function resetScanUI(){
+  ['fpRing','faceRing'].forEach(id=>{const el=document.getElementById(id);if(el){el.className='scan-ring';}});
+  const fpIcon=document.getElementById('markFP').querySelector('i');
+  if(fpIcon){fpIcon.className='fas fa-fingerprint';fpIcon.style.color='#1e3a5f';fpIcon.style.fontSize='3.5rem';}
+  const faceIcon=document.getElementById('markFace').querySelector('i');
+  if(faceIcon){faceIcon.className='fas fa-camera';faceIcon.style.color='#1e3a5f';faceIcon.style.fontSize='3.5rem';}
+  const fpStatus=document.getElementById('fpStatus');
+  if(fpStatus)fpStatus.textContent='Waiting for fingerprint...';
+  const faceStatus=document.getElementById('faceStatus');
+  if(faceStatus)faceStatus.textContent='Initializing face recognition...';
+}
+
+function simulateStudentScan(type){
+  const ring=document.getElementById(type==='fingerprint'?'fpRing':'faceRing');
+  const icon=ring.querySelector('i');
+  const statusEl=document.getElementById(type==='fingerprint'?'fpStatus':'faceStatus');
+  const titleEl=document.getElementById(type==='fingerprint'?'fpTitle':'faceTitle');
+
+  icon.className='fas fa-spinner fa-spin';
+  icon.style.color='#1e3a5f';
+  statusEl.textContent=type==='fingerprint'?'Scanning fingerprint...':'Scanning face...';
+
+  setTimeout(()=>{
+    // Success
+    ring.classList.add('success');
+    icon.className='fas fa-check-circle';
+    icon.style.color='#28a745';
+    titleEl.textContent='Verification Successful!';
+    statusEl.textContent='✅ Identity confirmed! Marking you Present...';
+
+    setTimeout(()=>{
+      saveStudentAttendance('present');
+    },800);
+  }, 1800);
+}
+
+function confirmManualAttendance(){
+  saveStudentAttendance('present');
+}
+
+function markStudentAbsent(){
+  saveStudentAttendance('absent');
+}
+
+function saveStudentAttendance(status){
+  const today=new Date().toISOString().split('T')[0];
+  const att=getAtt();
+  if(!att[today])att[today]={};
+  att[today][currentStudent.rollNumber]=status;
+  setAtt(att);
+
+  // Update student's overall attendance%
+  const students=getStudents();
+  const idx=students.findIndex(s=>s.id===currentStudent.id);
+  if(idx>=0){
+    let total=0,present=0;
+    Object.keys(att).forEach(dt=>{
+      if(att[dt][students[idx].rollNumber]){total++;if(att[dt][students[idx].rollNumber]==='present')present++;}
+    });
+    if(total>0)students[idx].attendance=+((present/total)*100).toFixed(1);
+    setStudents(students);
+    currentStudent=students[idx];
+  }
+
+  showToast(status==='present'?'✅ Marked Present! Admin panel updated.':'❌ Marked Absent. Admin panel updated.');
+
+  // Reload mark section
+  setTimeout(()=>{loadMarkAttSection();},500);
+}
+
+// ── TOAST ──
+document.addEventListener('DOMContentLoaded',function(){
+  initData();
+  renderHomeNews();
+  const students=getStudents();
+  if(students.length>0){
+    const s=students[0];
+    const el=document.getElementById('demoCredMsg');
+    if(el)el.innerHTML='Email: <strong>'+s.email+'</strong><br>Password: <strong>student123</strong>';
+  }
+  try{$('.ui.dropdown').dropdown();$('.ui.modal').modal();}catch(e){}
+  document.getElementById('studentPassword').addEventListener('keypress',e=>{if(e.key==='Enter')studentLogin();});
+  document.getElementById('studentEmail').addEventListener('keypress',e=>{if(e.key==='Enter')studentLogin();});
+});
+</script>
+</body>
+</html>
